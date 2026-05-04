@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card" aria-label="Password generator">
+        <header class="card-header">
+          <p class="eyebrow">Secure Utility</p>
+          <h1>Password Generator</h1>
+          <p class="subtitle">
+            Create strong passwords with customizable constraints.
+          </p>
+        </header>
+
+        <div class="output-area">
+          <input
+            id="passwordOutput"
+            class="password-output"
+            type="text"
+            readonly
+            aria-label="Generated password"
+          />
+          <button id="copyBtn" class="secondary-btn" type="button">Copy</button>
+        </div>
+
+        <div class="strength-row" aria-live="polite">
+          <div id="strengthBar" class="strength-bar"></div>
+          <span id="strengthLabel" class="strength-label">Strength: --</span>
+        </div>
+
+        <form id="generatorForm" class="controls">
+          <label class="control-label" for="lengthRange">
+            Password Length: <span id="lengthValue">16</span>
+          </label>
+          <input
+            id="lengthRange"
+            type="range"
+            min="8"
+            max="64"
+            value="16"
+            step="1"
+          />
+
+          <div class="option-grid">
+            <label><input type="checkbox" id="includeUpper" checked /> Uppercase</label>
+            <label><input type="checkbox" id="includeLower" checked /> Lowercase</label>
+            <label><input type="checkbox" id="includeNumbers" checked /> Numbers</label>
+            <label><input type="checkbox" id="includeSymbols" checked /> Symbols</label>
+            <label
+              ><input type="checkbox" id="excludeAmbiguous" />
+              Exclude Ambiguous (O, 0, l, 1)</label
+            >
+            <label
+              ><input type="checkbox" id="noConsecutive" />
+              No Consecutive Duplicate Chars</label
+            >
+          </div>
+
+          <p id="errorText" class="error-text" role="alert"></p>
+
+          <button id="generateBtn" class="primary-btn" type="submit">
+            Generate Password
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
